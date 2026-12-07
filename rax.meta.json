@@ -1,0 +1,11 @@
+{
+ "lib": "rax",
+ "top": "rax",
+ "source": "top-level re-exports",
+ "funcs": 25,
+ "consts": 0,
+ "words_after": 25,
+ "mods": [
+  "rax"
+ ]
+}
