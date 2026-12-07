@@ -1,32 +1,50 @@
 """مولّد تلقائياً — مكتبة rax لـ APL.
 
-مكتبة docs للغة APL.
+مكتبة rax: مقاييس ترتيب ودوال خسارة للتعلم الترتيبي (NDCG، MRR، AP، خسائر زوجية) بأسماء عربية..
 
-كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية docs، وتُرجم كل اسم إلى مسار
-Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
+الأسماء مأخوذة من سطح الحزمة العام rax: كل اسم عام بيترجم لمسار Python كامل
+وبيشير لكائن حقيقي في الحزمة، حتى لو كان معرّف في موديول داخلي.
 """
 
 import re
 
 RAX_FUNCS = {
-    "دوكس_جيندوكس_بارس_ارجس": "docs.gendocs.parse_args",
-    "دوكس_جيندوكس_باليت_اسم_رتّب_مفتاح": "docs.gendocs.palette_name_sort_key",
-    "دوكس_جيندوكس_جد_باليتيس": "docs.gendocs.find_palettes",
-    "دوكس_جيندوكس_جين_يماجيس": "docs.gendocs.gen_images",
-    "دوكس_جيندوكس_ريندير_دوك_باج": "docs.gendocs.render_doc_page",
-    "دوكس_جيندوكس_مكدوكس": "docs.gendocs.mkdocs",
-    "دوكس_جيندوكس_مين": "docs.gendocs.main",
+    "راكس_اب_متري": "rax.ap_metric",
+    "راكس_ابروكس_ت_12_ن": "rax.approx_t12n",
+    "راكس_باوند_ت_12_ن": "rax.bound_t12n",
+    "راكس_دكج_2_لامبداويغت": "rax.dcg2_lambdaweight",
+    "راكس_دكج_لامبداويغت": "rax.dcg_lambdaweight",
+    "راكس_دكج_متري": "rax.dcg_metric",
+    "راكس_جومبيل_ت_12_ن": "rax.gumbel_t12n",
+    "راكس_لابيلديف_لامبداويغت": "rax.labeldiff_lambdaweight",
+    "راكس_ليستمل_لوس": "rax.listmle_loss",
+    "راكس_مر_متري": "rax.mrr_metric",
+    "راكس_ندكج_متري": "rax.ndcg_metric",
+    "راكس_وبا_متري": "rax.opa_metric",
+    "راكس_بيرويس_هينج_لوس": "rax.pairwise_hinge_loss",
+    "راكس_بيرويس_لوجيستيك_لوس": "rax.pairwise_logistic_loss",
+    "راكس_بيرويس_مس_لوس": "rax.pairwise_mse_loss",
+    "راكس_بيرويس_قر_لوس": "rax.pairwise_qr_loss",
+    "راكس_بيرويس_سوفت_زيرو_واحد_لوس": "rax.pairwise_soft_zero_one_loss",
+    "راكس_بوينتويس_مس_لوس": "rax.pointwise_mse_loss",
+    "راكس_بوينتويس_سيجمويد_لوس": "rax.pointwise_sigmoid_loss",
+    "راكس_بولي_1_سوفتماكس_لوس": "rax.poly1_softmax_loss",
+    "راكس_بريسيسيون_متري": "rax.precision_metric",
+    "راكس_ريكال_متري": "rax.recall_metric",
+    "راكس_سيجمينت_ت_12_ن": "rax.segment_t12n",
+    "راكس_سوفتماكس_لوس": "rax.softmax_loss",
+    "راكس_فريد_سوفتماكس_لوس": "rax.unique_softmax_loss",
 }
 
 RAX_CONSTS = {
 }
 
-IMPORT_MODULES = ['docs', 'docs.gendocs']
-IMPORT_CHECK = r"(?<![\w.])(?:docs)\."
+IMPORT_MODULES = ['rax']
+IMPORT_CHECK = r"(?<![\w.])(?:rax)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 RAX_HELP = [
-    "# rax - مكتبة docs للغة APL",
+    "# rax - مكتبة rax: مقاييس ترتيب ودوال خسارة للتعلم الترتيبي (NDCG، MRR، AP، خسائر زوجية) بأسماء عربية.",
 ]
 
 _RAX_TOKEN = re.compile(
